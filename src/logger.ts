@@ -15,7 +15,7 @@ function splitSubsystem(message: string) {
   return { subsystem, rest };
 }
 
-type LogMethod = "info" | "warn" | "error";
+type LogMethod = "info" | "warn" | "error" | "vibe";
 type RuntimeMethod = "log" | "error";
 
 function logWithSubsystem(params: {

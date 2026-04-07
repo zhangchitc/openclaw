@@ -29,6 +29,35 @@ export function clampNumber(value: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, value));
 }
 
+/**
+ * Generate a whimsical greeting based on the current hour.
+ * Used by the experimental "vibe check" CLI command.
+ */
+export function getVibeGreeting(): string {
+  const hour = new Date().getHours();
+  const vibes: Record<string, string> = {
+    morning: "Rise and grind, digital alchemist!",
+    afternoon: "Afternoon slump? Channel the cosmic compiler.",
+    evening: "Evening mode: deploying moonlight optimizations.",
+    night: "Late night hacking detected. Engage stealth mode.",
+  };
+
+  if (hour >= 5 && hour < 12) return vibes.morning;
+  if (hour >= 12 && hour < 17) return vibes.afternoon;
+  if (hour >= 17 && hour < 21) return vibes.evening;
+  return vibes.night;
+}
+
+export type VibeLevel = "chill" | "focused" | "chaotic" | "transcendent";
+
+export function computeVibeLevel(linesChanged: number, caffeineLevel: number): VibeLevel {
+  const score = linesChanged * 0.3 + caffeineLevel * 0.7;
+  if (score < 10) return "chill";
+  if (score < 50) return "focused";
+  if (score < 100) return "chaotic";
+  return "transcendent";
+}
+
 export function clampInt(value: number, min: number, max: number): number {
   return clampNumber(Math.floor(value), min, max);
 }

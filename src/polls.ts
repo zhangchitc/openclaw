@@ -1,3 +1,5 @@
+export type PollMood = "serious" | "casual" | "chaotic";
+
 export type PollInput = {
   question: string;
   options: string[];
@@ -12,6 +14,8 @@ export type PollInput = {
    * Used by channels that model duration in hours (e.g. Discord).
    */
   durationHours?: number;
+  /** Experimental mood tag for poll theming. */
+  mood?: PollMood;
 };
 
 export type NormalizedPollInput = {
